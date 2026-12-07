@@ -13,6 +13,25 @@
   },
   "convocatoriasArchivo": [
     {
+      "k": "ece",
+      "prog": "ECE",
+      "fecha": "Sep 2026",
+      "titulo": "Admisiones ECE · Licenciatura y Posgrados",
+      "desc": "Las convocatorias de nuevo ingreso a Licenciatura y Posgrados estuvieron abiertas durante septiembre de 2026.",
+      "estado": "Concluida",
+      "tags": [
+        "Licenciatura",
+        "Posgrados"
+      ],
+      "id": "admisiones-ece-septiembre-2026",
+      "enlaces": [
+        {
+          "texto": "Aviso de septiembre de 2026",
+          "url": "https://dep.edu.mx/noticias#admisiones-ece-2026"
+        }
+      ]
+    },
+    {
       "k": "camm",
       "prog": "ECE-CAMM",
       "fecha": "Oct 2026",
