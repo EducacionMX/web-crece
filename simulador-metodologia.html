@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DWM82RH0BZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DWM82RH0BZ');
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arma un proyecto de investigación educativa y comprueba la congruencia de cada decisión.">
+  <title>Simulador Metodología de la Investigación | DEP</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/rediseno/favicon.svg">
+  <link rel="canonical" href="https://dep.edu.mx/simulador-metodologia.html">
+  <meta property="og:title" content="Simulador Metodología de la Investigación | DEP">
+  <meta property="og:description" content="Arma un proyecto de investigación educativa y comprueba la congruencia de cada decisión.">
+  <meta property="og:url" content="https://dep.edu.mx/simulador-metodologia.html">
+  <meta property="og:image" content="https://dep.edu.mx/assets/rediseno/og-dep.png">
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/rediseno/rediseno.css">
+  <link rel="stylesheet" href="assets/simuladores/simulador.css">
+  <script src="assets/rediseno/rediseno.js" defer></script>
+  <script src="assets/simuladores/datos.js" defer></script>
+  <script src="assets/simuladores/app.js" defer></script>
+</head>
+<body>
+<div class="page page-sim">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="marca" href="index.html">
+      <svg width="42" height="38" viewBox="0 0 42 38" aria-hidden="true"><path d="M2 32V18H9V12H33V18H40V32Z" fill="none" stroke="#00577F" stroke-width="2.4" stroke-linejoin="miter"></path><path d="M18 30.6V20H24V30.6" fill="none" stroke="#B8892E" stroke-width="2.4"></path><path d="M12 36H30" fill="none" stroke="#B8892E" stroke-width="2.2"></path></svg>
+      <span class="marca-sigla">DEP</span>
+      <span class="marca-texto">División de Estudios de Posgrado · ECE</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menú</span></button>
+    <nav class="nav" id="menu-principal" aria-label="Principal">
+      <a href="nosotros.html">CRECE</a>
+      <a href="oferta-educativa.html">Formación</a>
+      <a href="convocatorias.html">Convocatorias</a>
+      <a href="investigacion.html">Investigación</a>
+      <a href="vectores.html">Vectores</a>
+      <a href="simuladores.html" aria-current="page">Simuladores</a>
+      <a href="equipo.html">Equipo</a>
+      <a href="contacto.html">Contacto</a>
+    <div class="acciones">
+      <a class="btn btn-2" href="https://educacionmx.github.io/CRECE/">Constancias</a>
+      <a class="btn btn-1" href="https://sdm.uienl.edu.mx/ece/">Mis cursos</a>
+    </div>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+<div class="cab"><div class="wrap cab-in"><nav aria-label="Ruta" class="miga"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><a href="simuladores.html">Simuladores</a><span aria-hidden="true">/</span><span>Metodología</span></nav><h1>Simulador Metodología de la Investigación</h1><p>Arma tu proyecto paso a paso. Cada decisión se ilumina y te dice si encaja con las anteriores.</p><span class="piloto">Versión piloto en validación académica</span></div></div>
+<section class="sim" id="sim"><div class="wrap">
+<noscript><p>El simulador necesita JavaScript.</p></noscript>
+<ol class="mapa" id="sim-mapa" aria-label="Mapa de tu proyecto" hidden></ol>
+<div id="sim-zona" tabindex="-1"></div>
+<p class="sr" id="sim-aviso" role="status"></p>
+</div></section>
+<section class="red-sec" aria-labelledby="red-titulo"><div class="wrap">
+<span class="ceja">Notas conectadas</span><h2 class="h2" id="red-titulo">Explora cómo se enlazan los conceptos</h2>
+<label class="red-sel">Ir a una nota<select id="red-lista"></select></label>
+<div class="red-grid"><div class="red-mapa"><svg id="red-svg" viewBox="0 0 1000 660" role="group" aria-label="Mapa de conceptos"></svg></div><article class="ficha-n" id="red-ficha"></article></div>
+</div></section>
+<section class="notas"><div class="wrap">
+<h2 class="h2">Acerca de este simulador</h2>
+<p>Sirve para aprender. No sustituye a tu director de tesis ni a tu comité de ética, y puede haber diseños válidos que aquí no aparecen. Tus decisiones no se envían ni se guardan. La página cuenta visitas como el resto del sitio.</p>
+<p>Diseño académico: Dr. José Alfredo Fernández González. Elaborado con apoyo de inteligencia artificial (Claude, de Anthropic, y Codex, de OpenAI). Las reglas están en validación.</p>
+<details><summary>Fuentes base</summary><ol id="fuentes-lista"></ol></details>
+</div></section>
+<dialog class="ficha-n" id="ficha-dlg" aria-label="Nota"><button type="button" class="cerrar" id="ficha-cerrar">Cerrar</button><div id="ficha-dlg-cuerpo"></div></dialog>
+</main>
+<footer class="pie">
+  <svg class="escalon" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V34H1180V22H1060V10H380V22H260V34H0Z" fill="#F3EEE4"></path></svg>
+  <div class="wrap pie-grid">
+    <div>
+      <h3>DEP</h3>
+      <img src="assets/logo-crece.jpg" alt="CRECE, Centro de Recursos para la Enseñanza y Ciencia Educativa" width="150" height="49" loading="lazy" decoding="async" style="display:block;width:150px;height:auto;margin-top:20px">
+      <p style="margin: 0; max-width: 22em">División de Estudios de Posgrado de la Escuela de Ciencias de la Educación, Gobierno de Nuevo León.</p>
+      <p style="margin: 14px 0 0; font-family: var(--f-dato); font-size: 14px">crece@dep.edu.mx</p>
+    </div>
+    <div><h3>CRECE</h3><ul><li><a href="nosotros.html">Acerca del CRECE</a></li><li><a href="equipo.html">Equipo</a></li><li><a href="convenios.html">Convenios</a></li></ul></div>
+    <div><h3>Formación</h3><ul><li><a href="oferta-educativa.html">Oferta educativa</a></li><li><a href="convocatorias.html">Convocatorias</a></li><li><a href="https://educacionmx.github.io/CRECE/">Consultar constancia</a></li></ul></div>
+    <div><h3>Conocimiento</h3><ul><li><a href="investigacion.html">Investigación</a></li><li><a href="vectores.html">Revista Vectores</a></li><li><a href="simuladores.html">Simuladores</a></li><li><a href="publicaciones.html">Editorial ECE</a></li></ul></div>
+  </div>
+  <div class="wrap pie-legal"><span>© 2026 División de Estudios de Posgrado y CRECE, ECE<br>Responsable del sitio web: Dr. José Alfredo Fernández González.</span><a href="https://ece.edu.mx/">ece.edu.mx · Gobierno de Nuevo León</a></div>
+</footer>
+</div>
+</body>
+</html>
