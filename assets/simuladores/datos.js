@@ -2,9 +2,9 @@
 window.SIM = {
   caso: 'Los alumnos de una licenciatura en educación entregan sus tareas, pero participan poco en los foros de Moodle. Tienes un semestre, docentes dispuestos a colaborar y la posibilidad de solicitar autorización para consultar registros de la plataforma.',
   rutas: {
-    A: { nombre: 'Cualitativa', pregunta: '¿Cómo viven y explican los estudiantes su participación en los foros?' },
-    B: { nombre: 'Cuantitativa', pregunta: '¿Qué relación hay entre la presencia docente percibida y la participación en los foros?' },
-    C: { nombre: 'Mixta', pregunta: '¿Qué factores se asocian con la participación y cómo explican los estudiantes esa relación?' }
+    A: { nombre: 'Cualitativa', supuesto: 'Supón que en las entrevistas aparecen temor a ser juzgado y foros que se viven como un trámite.', pregunta: '¿Cómo viven y explican los estudiantes su participación en los foros?' },
+    B: { nombre: 'Cuantitativa', supuesto: 'Supón que obtienes una correlación positiva y moderada entre presencia docente percibida y participación.', pregunta: '¿Qué relación hay entre la presencia docente percibida y la participación en los foros?' },
+    C: { nombre: 'Mixta', supuesto: 'Supón que la presencia docente se asocia con la participación y que las entrevistas hablan de falta de respuesta a los mensajes.', pregunta: '¿Qué factores se asocian con la participación y cómo explican los estudiantes esa relación?' }
   },
   estaciones: [
     { id: 'objetivo', nombre: 'Objetivo', reto: '¿Qué objetivo responde a tu pregunta?', fichas: ['objetivo', 'causalidad'] },
@@ -15,7 +15,7 @@ window.SIM = {
     { id: 'calidad', nombre: 'Calidad', reto: '¿Cómo vas a cuidar el rigor?', fichas: ['validez', 'alfa', 'credibilidad'] },
     { id: 'analisis', nombre: 'Análisis', reto: '¿Qué harás con los datos?', fichas: ['tematico', 'correlacion', 'integracion'] },
     { id: 'etica', nombre: 'Ética', reto: 'Antes de recoger datos, ¿qué haces?', fichas: ['consentimiento', 'registros'] },
-    { id: 'conclusion', nombre: 'Conclusión', reto: 'Imagina que ya tienes resultados. ¿Qué puedes afirmar?', fichas: ['causalidad', 'generalizacion'] }
+    { id: 'conclusion', nombre: 'Conclusión', reto: '¿Qué puedes afirmar con esos resultados?', fichas: ['causalidad', 'generalizacion'] }
   ],
   opciones: {
     objetivo: {
@@ -44,7 +44,7 @@ window.SIM = {
       B: [
         ['Correlacional.', 'ok', 'Quieres saber si dos variables se mueven juntas.'],
         ['Descriptivo.', 'rev', 'Describir cada variable ayuda, pero no responde si hay relación entre ellas.'],
-        ['Explicativo causal.', 'no', 'No hay manipulación ni control que sostengan una causa.']
+        ['Explicativo causal.', 'no', 'Con una sola medición y sin controlar otras explicaciones no puedes sostener una causa.']
       ],
       C: [
         ['Correlacional en la primera fase e interpretativo en la segunda.', 'ok', 'Cada fase tiene su alcance y juntas responden la pregunta.'],
@@ -77,7 +77,7 @@ window.SIM = {
         ['Una muestra probabilística de toda la universidad.', 'no', 'No corresponde a la profundidad que buscas ni al caso delimitado.']
       ],
       B: [
-        ['Todo el alumnado disponible, con al menos 85 respuestas completas.', 'ok', 'Para detectar r = .30 con potencia .80 y alfa .05 bilateral se requieren cerca de 85 casos.'],
+        ['Todo el alumnado disponible, con al menos 85 respuestas completas.', 'ok', 'Como aproximación para una correlación de Pearson, detectar r = .30 con potencia .80 y alfa .05 bilateral requiere cerca de 85 casos. Recalcula según tu análisis.'],
         ['Un grupo de 20 estudiantes.', 'rev', 'Con tan pocos casos, una relación moderada puede pasar inadvertida.'],
         ['8 estudiantes elegidos por conveniencia.', 'no', 'No permiten estimar la relación con una precisión útil.']
       ],
@@ -124,11 +124,11 @@ window.SIM = {
     analisis: {
       A: [
         ['Análisis temático: codificar, construir temas y revisarlos contra los datos.', 'ok', 'Identifica patrones de significado.'],
-        ['Contar las palabras que más se repiten y llamarlas temas.', 'rev', 'Una frecuencia de palabras no es un patrón de significado.'],
+        ['Contar las palabras que más se repiten y llamarlas temas.', 'no', 'Una frecuencia de palabras no es un patrón de significado.'],
         ['Correlación de Pearson.', 'no', 'No tienes variables numéricas que correlacionar.']
       ],
       B: [
-        ['Descriptivos, revisión de la distribución y correlación de Spearman si los conteos son muy asimétricos.', 'ok', 'Eliges la prueba después de mirar cómo se comportan tus datos.'],
+        ['Descriptivos y gráfica de la relación. Elegir Pearson o Spearman según su forma, los valores extremos y los empates.', 'ok', 'Eliges la prueba después de mirar cómo se comportan tus datos.'],
         ['Correlación de Pearson sin revisar la distribución.', 'rev', 'Los conteos de mensajes suelen tener asimetría y casos extremos.'],
         ['Análisis temático de los conteos.', 'no', 'El análisis temático trabaja con significados, no con conteos.']
       ],
@@ -174,11 +174,11 @@ window.SIM = {
     'correlacion': ['Correlación', 'Mide cuánto se mueven juntas dos variables. No dice cuál provoca a cuál.', 'Spearman trabaja con rangos y resiste mejor los valores extremos.', ['causalidad', 'potencia'], [2]],
     'causalidad': ['Causalidad', 'Afirmar causa exige orden en el tiempo, asociación y descartar otras explicaciones.', 'Quizá quien ya participa mucho percibe más al docente.', ['correlacion', 'no-experimental'], [1]],
     'muestreo': ['Muestreo', 'La forma de elegir participantes. Puede buscar representar o buscar casos ricos en información.', 'Intencional para comprender, probabilístico para estimar en una población.', ['saturacion', 'potencia', 'generalizacion'], [1]],
-    'potencia': ['Potencia estadística', 'Probabilidad de detectar una relación que sí existe.', 'Para r = .30, potencia .80 y alfa .05 bilateral se requieren cerca de 85 casos.', ['correlacion', 'muestreo'], [8]],
-    'saturacion': ['Información suficiente', 'Momento en que nuevos datos ya no cambian de forma importante la comprensión.', 'Se argumenta con el análisis, no con un número fijado de antemano.', ['muestreo', 'entrevista'], [1]],
+    'potencia': ['Potencia estadística', 'Probabilidad de detectar una relación que sí existe.', 'Con Pearson, r = .30, potencia .80 y alfa .05 bilateral, cerca de 85 casos. Otros análisis o datos agrupados cambian la cifra.', ['correlacion', 'muestreo'], [8]],
+    'saturacion': ['Información suficiente', 'Datos con riqueza y diversidad bastantes para responder la pregunta. La saturación es un criterio posible, no un requisito universal.', 'Se argumenta con el análisis y los objetivos.', ['muestreo', 'entrevista'], [1]],
     'entrevista': ['Entrevista semiestructurada', 'Conversación con guion flexible que permite profundizar.', '"Cuéntame la última vez que quisiste escribir en el foro y no lo hiciste".', ['tematico', 'credibilidad'], [1]],
     'escala': ['Escala', 'Conjunto de reactivos que mide un constructo.', 'La presencia docente forma parte del modelo de Comunidad de Indagación.', ['validez', 'alfa'], [5, 6]],
-    'registros': ['Registros de Moodle', 'Huella de lo que ocurre en la plataforma: accesos, mensajes y fechas.', 'Dicen cuántas veces escribió alguien, no lo que significó para esa persona.', ['consentimiento', 'entrevista'], [1]],
+    'registros': ['Registros de Moodle', 'Huella de lo que ocurre en la plataforma: accesos, mensajes y fechas.', 'Publicar un mensaje y solo abrir el foro son acciones distintas, cuéntalas por separado. Ninguna dice lo que significó para la persona.', ['consentimiento', 'entrevista'], []],
     'validez': ['Validez', 'Evidencia de que las interpretaciones de las puntuaciones son adecuadas.', 'El juicio de expertos aporta evidencia de contenido.', ['escala', 'alfa'], [2]],
     'alfa': ['Alfa de Cronbach', 'Estimación de la consistencia interna de una escala. No prueba validez.', 'Un alfa alto puede venir de reactivos casi repetidos.', ['escala', 'validez'], [2]],
     'credibilidad': ['Credibilidad', 'Confianza en que la interpretación cualitativa es fiel a los datos.', 'Triangular, devolver interpretaciones y registrar decisiones.', ['tematico', 'estudio-caso'], [9]],

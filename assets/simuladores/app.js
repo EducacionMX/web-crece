@@ -74,7 +74,7 @@
     zona.replaceChildren(
       h('p', { class: 'sim-ruta' }, 'Ruta ' + S.rutas[estado.ruta].nombre.toLowerCase() + ': ' + S.rutas[estado.ruta].pregunta),
       h('p', { class: 'ceja' }, 'Paso ' + (estado.paso + 1) + ' de ' + N + ' · ' + e.nombre),
-      h('h2', { class: 'h2' }, e.reto), lista, fb || '',
+      h('h2', { class: 'h2' }, e.reto), e.id === 'conclusion' ? h('p', { class: 'sim-caso' }, S.rutas[estado.ruta].supuesto) : null, lista, fb || '',
       h('div', { class: 'sim-botones' },
         h('button', { type: 'button', class: 'btn btn-2', on: { click: () => estado.paso ? ir(estado.paso - 1) : reiniciar() } }, estado.paso ? '← Anterior' : '← Cambiar pregunta'),
         h('button', { type: 'button', class: 'btn btn-1', disabled: sel === undefined, on: { click: () => ir(estado.paso + 1) } }, estado.paso === N - 1 ? 'Ver mi matriz' : 'Siguiente →')),
@@ -97,7 +97,7 @@
     const filas = [['Pregunta', S.rutas[estado.ruta].pregunta, ''], ...S.estaciones.map(e => [e.nombre, opciones(e.id)[estado.elegidas[e.id]][0], signoDe(e.id)])];
     const titulo = cuenta.no ? 'Tu proyecto tiene piezas que no encajan' : cuenta.rev ? 'Va bien, con decisiones por justificar' : 'Proyecto congruente';
     const copiar = h('button', { type: 'button', class: 'btn btn-1', on: { click: async ev => {
-      const t = filas.map(f => f[0] + ': ' + f[1]).join('\n');
+      const t = filas.map(f => f[0] + ': ' + f[1] + (f[2] ? ' [' + SIGNOS[f[2]][0] + ']' : '')).join('\n');
       try { await navigator.clipboard.writeText(t); ev.target.textContent = 'Matriz copiada'; }
       catch { ev.target.textContent = 'No se pudo copiar, selecciona la tabla'; }
     } } }, 'Copiar mi matriz');
@@ -153,7 +153,7 @@
   const cuerpo = (id, alPulsar) => {
     const [nombre, def, ej, , fs] = S.fichas[id];
     return [h('h3', { tabindex: '-1' }, nombre), h('p', {}, def), h('p', { class: 'ejemplo' }, ej), enlaces(id, alPulsar),
-      h('details', {}, h('summary', {}, 'Fuente base'), ...fs.map(n => h('p', { class: 'fuente' }, S.fuentes[n])))];
+      fs.length ? h('details', {}, h('summary', {}, 'Fuente base'), ...fs.map(n => h('p', { class: 'fuente' }, S.fuentes[n]))) : ''];
   };
   function mostrarFicha(id) {
     const vecinos = new Set([id, ...S.fichas[id][3]]);
@@ -167,6 +167,7 @@
   function abrirFicha(id) {
     dlgCuerpo.replaceChildren(...cuerpo(id, abrirFicha));
     if (!dlg.open) dlg.showModal();
+    else $('h3', dlgCuerpo).focus();
   }
   $('#ficha-cerrar').addEventListener('click', () => dlg.close());
 
